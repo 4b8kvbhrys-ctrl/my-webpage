@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>致ZERO的信</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.bootcdn.net/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+    /* 重置样式 */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+    }
+    
+    body {
+        font-family: 'Noto Sans SC', sans-serif;
+        background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+        color: #4a5568;
+        height: 100vh;
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        touch-action: manipulation;
+    }
+    
+    /* 新拟态信纸容器 */
+    .letter-container {
+        width: 90%;
+        max-width: 500px;
+        height: 85vh;
+        background: #f0f2f5;
+        border-radius: 24px;
+        padding: 30px 25px;
+        position: relative;
+        box-shadow: 
+            -10px -10px 20px rgba(255, 255, 255, 0.8),
+            10px 10px 20px rgba(163, 177, 198, 0.4);
+        display: flex;
+        flex-direction: column;
+        transition: all 0.4s ease;
+    }
+    
+    .letter-container:hover {
+        box-shadow: 
+            -8px -8px 16px rgba(255, 255, 255, 0.8),
+            8px 8px 16px rgba(163, 177, 198, 0.4);
+    }
+    
+    /* 抽象玫瑰装饰 */
+    .rose-decoration {
+        position: absolute;
+        z-index: 1;
+        opacity: 0.08;
+        pointer-events: none;
+    }
+    
+    .rose-top-left {
+        top: 15px;
+        left: 15px;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+        clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        transform: rotate(-15deg);
+    }
+    
+    .rose-top-right {
+        top: 15px;
+        right: 15px;
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+        clip-path: circle(50% at 50% 50%);
+        transform: rotate(15deg);
+    }
+    
+    .rose-bottom-left {
+        bottom: 15px;
+        left: 15px;
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+        clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+        transform: rotate(15deg);
+    }
+    
+    .rose-bottom-right {
+        bottom: 15px;
+        right: 15px;
+        width: 55px;
+        height: 55px;
+        background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+        clip-path: circle(50% at 50% 50%);
+        transform: rotate(-15deg);
+    }
+    
+    /* 页面容器 */
+    .pages-container {
+        flex: 1;
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+    
+    /* 页面内容 - 统一居中布局 */
+    .page {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.6s ease;
+        padding: 20px;
+        text-align: center;
+        z-index: 2;
+    }
+    
+    .page.active {
+        opacity: 1;
+        pointer-events: all;
+    }
+    
+    .title {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 700;
+        font-size: 2.2rem;
+        text-align: center;
+        margin-bottom: 25px;
+        color: #4a5568;
+        background: linear-gradient(135deg, #ff6b6b 0%, #667eea 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: -0.5px;
+        position: relative;
+        padding-bottom: 15px;
+    }
+    
+    .title::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 20%;
+        right: 20%;
+        height: 2px;
+        background: linear-gradient(to right, transparent, rgba(102, 126, 234, 0.3), transparent);
+    }
+    
+    /* 内容区域 - 统一居中样式 */
+    .content {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        text-align: center;
+        color: #4a5568;
+        font-weight: 500;
+        width: 90%;
+        max-width: 90%;
+        padding: 10px 5px;
+        overflow-y: auto;
+        max-height: 50vh;
+        min-height: 120px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+    
+    .content::-webkit-scrollbar {
+        display: none;
+    }
+    
+    .content p {
+        margin-bottom: 20px;
+        word-wrap: break-word;
+        text-align: center;
+        width: 100%;
+    }
+    
+    /* 滑动解锁组件 */
+    .slider-container {
+        width: 90%;
+        height: 60px;
+        background: rgba(203, 213, 224, 0.3);
+        border-radius: 30px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 
+            inset 2px 2px 4px rgba(163, 177, 198, 0.4),
+            inset -2px -2px 4px rgba(255, 255, 255, 0.8);
+        margin-top: 10px;
+    }
+    
+    .slider-track {
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .slider-label {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+        color: #4a5568;
+        font-size: 1rem;
+        z-index: 2;
+        pointer-events: none;
+        opacity: 0.7;
+        transition: opacity 0.3s;
+    }
+    
+    .slider-progress {
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 0;
+        background: linear-gradient(to right, #ff6b6b, #667eea);
+        border-radius: 30px;
+        transition: width 0.1s;
+        z-index: 1;
+    }
+    
+    .slider-thumb {
+        position: absolute;
+        left: 5px;
+        top: 5px;
+        width: 50px;
+        height: 50px;
+        background: #f0f2f5;
+        border-radius: 50%;
+        box-shadow: 
+            0 2px 6px rgba(0, 0, 0, 0.15),
+            -2px -2px 4px rgba(255, 255, 255, 0.8);
+        z-index: 3;
+        cursor: grab;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.3s;
+    }
+    
+    .slider-thumb:active {
+        cursor: grabbing;
+        transform: scale(1.05);
+    }
+    
+    .slider-icon {
+        width: 24px;
+        height: 24px;
+        background: linear-gradient(135deg, #ff6b6b 0%, #667eea 100%);
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 13l4 4L19 7' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat center;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 13l4 4L19 7' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat center;
+    }
+    
+    /* 虚拟滑块（用于第6页保持结构一致） */
+    .slider-container.virtual {
+        visibility: hidden;
+        height: 60px;
+    }
+    
+    /* 进度指示器 */
+    .progress-container {
+        display: flex;
+        justify-content: center;
+        margin-top: 15px;
+    }
+    
+    .progress-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        margin: 0 6px;
+        transition: all 0.3s ease;
+        background: #cbd5e0;
+        box-shadow: 
+            inset 2px 2px 4px rgba(163, 177, 198, 0.4),
+            inset -2px -2px 4px rgba(255, 255, 255, 0.8);
+    }
+    
+    .progress-dot.active {
+        background: linear-gradient(135deg, #ff6b6b 0%, #667eea 100%);
+        box-shadow: 
+            0 0 0 2px rgba(255, 255, 255, 0.8),
+            0 0 0 4px rgba(102, 126, 234, 0.3);
+        transform: scale(1.1);
+    }
+    
+    /* 加载提示 */
+    .loading {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(240, 242, 245, 0.9);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 100;
+        font-size: 1.2rem;
+        color: #4a5568;
+        font-weight: 500;
+        border-radius: 24px;
+    }
+    
+    /* 微纹理背景 */
+    body::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: 
+            radial-gradient(rgba(102, 126, 234, 0.03) 1px, transparent 1px),
+            radial-gradient(rgba(255, 107, 107, 0.03) 1px, transparent 1px);
+        background-size: 40px 40px;
+        background-position: 0 0, 20px 20px;
+        pointer-events: none;
+        z-index: -1;
+    }
+    
+    /* 成功动画 */
+    @keyframes unlockSuccess {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+        100% { transform: scale(1); }
+    }
+    
+    /* 功能按钮样式 */
+    .action-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 20px;
+        width: 90%;
+        max-width: 300px;
+    }
+    
+    .action-btn {
+        padding: 12px 20px;
+        border-radius: 30px;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+        font-size: 1rem;
+        background: linear-gradient(to right, #ff6b6b, #667eea);
+        color: white;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .action-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .action-btn:active {
+        transform: translateY(1px);
+    }
+    
+    .action-btn i {
+        margin-right: 8px;
+        font-size: 1.2rem;
+    }
+    
+    /* 提示信息样式 */
+    .tip-message {
+        margin-top: 15px;
+        font-size: 0.9rem;
+        color: #718096;
+        text-align: center;
+        line-height: 1.5;
+    }
+    
+    /* 响应式优化 - 增强 */
+    @media (max-width: 380px) {
+        .title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .content {
+            font-size: 1rem;
+            line-height: 1.6;
+            padding: 5px;
+            max-height: 45vh;
+        }
+        
+        .slider-container {
+            height: 55px;
+        }
+        
+        .slider-thumb {
+            width: 45px;
+            height: 45px;
+        }
+        
+        .content p {
+            margin-bottom: 15px;
+        }
+        
+        .action-btn {
+            padding: 10px 15px;
+            font-size: 0.9rem;
+        }
+    }
+    
+    /* 超小屏优化 */
+    @media (max-height: 600px) {
+        .letter-container {
+            height: 80vh;
+            padding: 20px 15px;
+        }
+        
+        .title {
+            font-size: 1.7rem;
+            margin-bottom: 15px;
+        }
+        
+        .content {
+            font-size: 0.95rem;
+            max-height: 45vh;
+        }
+        
+        .slider-container {
+            height: 50px;
+        }
+        
+        .slider-thumb {
+            width: 40px;
+            height: 40px;
+        }
+    }
+    
+    /* 极矮屏优化 */
+    @media (max-height: 500px) {
+        .title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .content {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            max-height: 40vh;
+            min-height: 80px;
+        }
+        
+        .slider-container {
+            height: 45px;
+        }
+        
+        .slider-thumb {
+            width: 35px;
+            height: 35px;
+        }
+    }
+    
+    /* 保存提示样式 */
+    .save-notice {
+        position: absolute;
+        top: 15px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-weight: bold;
+        color: #667eea;
+        font-size: 0.95rem;
+        z-index: 1000;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+    
+    .save-notice.show {
+        opacity: 1;
+    }
+    </style>
+</head>
+<body>
+    <div class="letter-container">
+        <!-- 抽象玫瑰装饰 -->
+        <div class="rose-decoration rose-top-left"></div>
+        <div class="rose-decoration rose-top-right"></div>
+        <div class="rose-decoration rose-bottom-left"></div>
+        <div class="rose-decoration rose-bottom-right"></div>
+        
+        <div class="loading">加载中...</div>
+        
+        <div class="pages-container">
+            <!-- 第1页 -->
+            <div id="page1" class="page active">
+                <h2 class="title">你好 ZERO</h2>
+                <div class="content">
+                    <p>这是一封来自内心的信，希望你能花一点时间读完它。</p>
+                </div>
+                <div class="slider-container">
+                    <div class="slider-track">
+                        <div class="slider-label">滑动继续阅读</div>
+                    </div>
+                    <div class="slider-progress"></div>
+                    <div class="slider-thumb">
+                        <div class="slider-icon"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 第2页 -->
+            <div id="page2" class="page">
+                <h2 class="title">你对我的重要性</h2>
+                <div class="content">
+                    <p>我们已经认识5年，是我生命中的1/5。</p>
+                    <p>你是世界上最懂我的人。</p>
+                    <p>在你身边，我有最多的欢笑。</p>
+                    <p>你激发了我对梦想的追求。</p>
+                    <p>我难以忘记你温暖的关心。</p>
+                </div>
+                <div class="slider-container">
+                    <div class="slider-track">
+                        <div class="slider-label">你也很重要</div>
+                    </div>
+                    <div class="slider-progress"></div>
+                    <div class="slider-thumb">
+                        <div class="slider-icon"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 第3页 -->
+            <div id="page3" class="page">
+                <h2 class="title">和我和好的好处</h2>
+                <div class="content">
+                    <p>我会像守护玫瑰花一样守护你。</p>
+                    <p>我们可以一起创造更多的快乐。</p>
+                    <p>你不高兴的时候，我会想办法让你开心。</p>
+                </div>
+                <div class="slider-container">
+                    <div class="slider-track">
+                        <div class="slider-label">听起来不错</div>
+                    </div>
+                    <div class="slider-progress"></div>
+                    <div class="slider-thumb">
+                        <div class="slider-icon"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 第4页 -->
+            <div id="page4" class="page">
+                <h2 class="title">原谅我好吗？</h2>
+                <div class="content">
+                    <p>我知道我犯了错，伤害了你的心。</p>
+                    <p>我真诚地向你道歉，希望你能给我一个改正的机会。</p>
+                </div>
+                <div class="slider-container">
+                    <div class="slider-track">
+                        <div class="slider-label">我原谅你了</div>
+                    </div>
+                    <div class="slider-progress"></div>
+                    <div class="slider-thumb">
+                        <div class="slider-icon"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 第5页 -->
+            <div id="page5" class="page">
+                <h2 class="title">我会做出的改变</h2>
+                <div class="content">
+                    <p>我会学习理解更细腻的情绪。</p>
+                    <p>我会更尊重你的意见和想法。</p>
+                    <p>我会慢慢变得成熟。</p>
+                </div>
+                <div class="slider-container">
+                    <div class="slider-track">
+                        <div class="slider-label">我相信你</div>
+                    </div>
+                    <div class="slider-progress"></div>
+                    <div class="slider-thumb">
+                        <div class="slider-icon"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 第6页 - 添加实用功能按钮 -->
+            <div id="page6" class="page">
+                <h2 class="title">保持联系</h2>
+                <div class="content">
+                    <p>希望我们能重新开始，创造更多美好的回忆。</p>
+                    <p>我的微信号：</p>
+                    <p><strong>dabianchaorenkeke</strong></p>
+                    <p>期待你的消息 ❤️</p>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="action-btn" id="copyWechatBtn">复制微信号</button>
+                    <button class="action-btn" id="saveImageBtn">保存为图片</button>
+                </div>
+                
+                <div class="tip-message">
+                    提示：保存图片后，通过小红书发送给ZERO<br>
+                    复制微信号后，可以直接添加好友
+                </div>
+                
+                <div class="slider-container virtual">
+                    <!-- 虚拟滑块，保持结构但不可见 -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- 进度指示器 -->
+        <div class="progress-container">
+            <div class="progress-dot active" data-page="1"></div>
+            <div class="progress-dot" data-page="2"></div>
+            <div class="progress-dot" data-page="3"></div>
+            <div class="progress-dot" data-page="4"></div>
+            <div class="progress-dot" data-page="5"></div>
+            <div class="progress-dot" data-page="6"></div>
+        </div>
+    </div>
+    
+    <!-- 保存提示 -->
+    <div class="save-notice" id="saveNotice">正在生成图片...</div>
+
+    <script>
+    // 初始化应用
+    document.addEventListener('DOMContentLoaded', function() {
+        // 隐藏加载提示
+        setTimeout(() => {
+            document.querySelector('.loading').style.display = 'none';
+        }, 500);
+        
+        // 初始化页面状态
+        restoreProgress();
+        
+        // 初始化所有滑块
+        initSliders();
+        
+        // 初始调整内容高度
+        adjustContentHeight();
+        
+        // 添加功能按钮事件
+        initActionButtons();
+        
+        // 窗口大小变化时重新计算
+        window.addEventListener('resize', adjustContentHeight);
+    });
+    
+    // 当前页面索引
+    let currentPage = 1;
+    const totalPages = 6;
+    
+    // 初始化所有滑块
+    function initSliders() {
+        document.querySelectorAll('.slider-container:not(.virtual)').forEach(container => {
+            const thumb = container.querySelector('.slider-thumb');
+            const progress = container.querySelector('.slider-progress');
+            const label = container.querySelector('.slider-label');
+            
+            // 事件绑定
+            let isDragging = false;
+            let startX = 0;
+            let currentX = 0;
+            const maxWidth = container.offsetWidth - thumb.offsetWidth - 10;
+            
+            // 触摸事件
+            thumb.addEventListener('touchstart', handleStart);
+            thumb.addEventListener('touchmove', handleMove);
+            thumb.addEventListener('touchend', handleEnd);
+            
+            // 鼠标事件
+            thumb.addEventListener('mousedown', handleStart);
+            document.addEventListener('mousemove', handleMove);
+            document.addEventListener('mouseup', handleEnd);
+            
+            function handleStart(e) {
+                if (currentPage === totalPages) return;
+                
+                isDragging = true;
+                startX = e.clientX || e.touches[0].clientX;
+                thumb.style.transition = 'none';
+                progress.style.transition = 'none';
+                label.style.opacity = '0';
+                
+                // 触觉反馈
+                if ('vibrate' in navigator) {
+                    navigator.vibrate(10);
+                }
+            }
+            
+            function handleMove(e) {
+                if (!isDragging) return;
+                
+                const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+                if (!clientX) return;
+                
+                currentX = clientX - startX;
+                
+                // 限制在轨道范围内
+                if (currentX < 0) currentX = 0;
+                if (currentX > maxWidth) currentX = maxWidth;
+                
+                // 更新位置
+                thumb.style.left = `${currentX + 5}px`;
+                progress.style.width = `${currentX}px`;
+                
+                // 达到终点阈值
+                if (currentX >= maxWidth * 0.8) {
+                    thumb.style.left = `${maxWidth + 5}px`;
+                    progress.style.width = `${maxWidth}px`;
+                    thumb.style.transform = 'scale(1.1)';
+                    thumb.style.boxShadow = '0 0 15px rgba(102, 126, 234, 0.6)';
+                }
+            }
+            
+            function handleEnd() {
+                if (!isDragging) return;
+                isDragging = false;
+                
+                // 达到解锁阈值
+                if (currentX >= maxWidth * 0.8) {
+                    // 成功动画
+                    thumb.style.transition = 'transform 0.4s, box-shadow 0.4s';
+                    thumb.style.transform = 'scale(1.5)';
+                    thumb.style.boxShadow = '0 0 25px rgba(102, 126, 234, 0.8)';
+                    
+                    setTimeout(() => {
+                        nextPage();
+                        resetSlider(container);
+                    }, 300);
+                } else {
+                    // 未达到阈值，回弹
+                    resetSlider(container);
+                }
+                
+                label.style.opacity = '0.7';
+            }
+        });
+    }
+    
+    // 重置滑块
+    function resetSlider(container) {
+        const thumb = container.querySelector('.slider-thumb');
+        const progress = container.querySelector('.slider-progress');
+        
+        thumb.style.transition = 'left 0.5s cubic-bezier(0.25, 0.1, 0.25, 1), transform 0.3s';
+        progress.style.transition = 'width 0.5s cubic-bezier(0.25, 0.1, 0.25, 1)';
+        
+        thumb.style.left = '5px';
+        progress.style.width = '0';
+        thumb.style.transform = 'scale(1)';
+        thumb.style.boxShadow = '0 2px 6px rgba(0, 0, 0, 0.15), -2px -2px 4px rgba(255, 255, 255, 0.8)';
+    }
+    
+    // 切换到下一页
+    function nextPage() {
+        if (currentPage < totalPages) {
+            // 淡出当前页
+            const currentElement = document.getElementById(`page${currentPage}`);
+            currentElement.style.opacity = '0';
+            
+            // 更新页码
+            currentPage++;
+            
+            // 保存进度
+            saveProgress();
+            
+            // 更新进度点
+            updateProgressDots();
+            
+            // 淡入下一页
+            setTimeout(() => {
+                const nextElement = document.getElementById(`page${currentPage}`);
+                nextElement.classList.add('active');
+                nextElement.style.opacity = '1';
+                
+                // 调整内容高度
+                adjustContentHeight();
+                
+                // 自动滚动到顶部
+                if (nextElement.querySelector('.content')) {
+                    nextElement.querySelector('.content').scrollTop = 0;
+                }
+            }, 300);
+        }
+    }
+    
+    // 更新进度指示点
+    function updateProgressDots() {
+        document.querySelectorAll('.progress-dot').forEach(dot => {
+            const pageNum = parseInt(dot.getAttribute('data-page'));
+            dot.classList.toggle('active', pageNum === currentPage);
+        });
+    }
+    
+    // 保存阅读进度
+    function saveProgress() {
+        try {
+            if (typeof wusiStorage !== 'undefined') {
+                wusiStorage.setItem('letterProgress', currentPage);
+            } else {
+                localStorage.setItem('letterProgress', currentPage);
+            }
+        } catch (e) {
+            console.log('存储进度失败', e);
+        }
+    }
+    
+    // 恢复阅读进度
+    function restoreProgress() {
+        try {
+            let savedPage = 1;
+            
+            // 使用兼容性更好的存储方案
+            if (typeof wusiStorage !== 'undefined') {
+                savedPage = wusiStorage.getItem('letterProgress') || 1;
+            } else if (typeof localStorage !== 'undefined') {
+                savedPage = parseInt(localStorage.getItem('letterProgress')) || 1;
+            } else {
+                savedPage = 1;
+            }
+            
+            // 确保页码在有效范围内
+            currentPage = Math.min(Math.max(savedPage, 1), totalPages);
+            
+            // 隐藏所有页面
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+                page.style.opacity = '0';
+            });
+            
+            // 显示当前页
+            const currentElement = document.getElementById(`page${currentPage}`);
+            currentElement.classList.add('active');
+            setTimeout(() => {
+                currentElement.style.opacity = '1';
+            }, 50);
+            
+            // 更新进度点
+            updateProgressDots();
+            
+            // 调整内容高度
+            setTimeout(adjustContentHeight, 100);
+        } catch (e) {
+            console.log('恢复进度失败', e);
+            // 失败时显示第一页
+            document.getElementById('page1').classList.add('active');
+            document.getElementById('page1').style.opacity = '1';
+        }
+    }
+    
+    // 调整内容区域高度 - 优化计算
+    function adjustContentHeight() {
+        document.querySelectorAll('.page.active').forEach(page => {
+            const content = page.querySelector('.content');
+            if (!content) return;
+            
+            // 设置最小高度确保内容可见
+            content.style.minHeight = '120px';
+            
+            // 获取页面容器高度
+            const pageHeight = page.offsetHeight;
+            
+            // 计算标题高度
+            const title = page.querySelector('.title');
+            const titleHeight = title ? title.offsetHeight : 0;
+            
+            // 计算滑块高度
+            const slider = page.querySelector('.slider-container');
+            const sliderHeight = slider ? slider.offsetHeight : 60;
+            
+            // 计算内边距和间距
+            const padding = 40; // 上下内边距和间距
+            
+            // 计算内容区域最大高度
+            const maxContentHeight = pageHeight - titleHeight - sliderHeight - padding;
+            
+            // 设置内容区域高度，确保在最小值和最大值之间
+            if (maxContentHeight > 120) {
+                content.style.maxHeight = `${maxContentHeight}px`;
+            } else {
+                content.style.maxHeight = '120px';
+            }
+        });
+    }
+    
+    // 初始化功能按钮
+    function initActionButtons() {
+        // 复制微信号按钮
+        const copyWechatBtn = document.getElementById('copyWechatBtn');
+        if (copyWechatBtn) {
+            copyWechatBtn.addEventListener('click', copyWechatId);
+        }
+        
+        // 保存为图片按钮
+        const saveImageBtn = document.getElementById('saveImageBtn');
+        if (saveImageBtn) {
+            saveImageBtn.addEventListener('click', saveAsImage);
+        }
+    }
+    
+    // 复制微信号功能
+    function copyWechatId() {
+        const wechatId = 'dabianchaorenkeke';
+        navigator.clipboard.writeText(wechatId)
+            .then(() => {
+                alert('微信号已复制到剪贴板');
+            })
+            .catch(err => {
+                alert('复制失败，请手动复制微信号');
+                console.error('复制失败:', err);
+            });
+    }
+    
+    // 保存为图片功能
+    function saveAsImage() {
+        const letterContainer = document.querySelector('.letter-container');
+        const saveNotice = document.getElementById('saveNotice');
+        
+        // 显示保存提示
+        saveNotice.classList.add('show');
+        saveNotice.textContent = '正在生成图片...';
+        
+        // 生成图片
+        html2canvas(letterContainer, {
+            scale: 2, // 高清输出
+            backgroundColor: null,
+            logging: false,
+            useCORS: true
+        }).then(canvas => {
+            // 获取图片数据
+            const imageData = canvas.toDataURL('image/png');
+            
+            // 更新提示
+            saveNotice.textContent = '正在保存图片...';
+            
+            // 尝试使用无思微程序的保存功能
+            if (typeof wusiSaveImage !== 'undefined') {
+                wusiSaveImage(imageData)
+                    .then(result => {
+                        saveNotice.classList.remove('show');
+                        if (result.status === "success") {
+                            alert('图片已保存到相册');
+                        } else {
+                            throw new Error(result.message || '保存失败');
+                        }
+                    })
+                    .catch(err => {
+                        console.error('保存失败:', err);
+                        downloadImage(imageData);
+                    });
+            } else {
+                // 普通浏览器下载图片
+                downloadImage(imageData);
+            }
+        }).catch(err => {
+            console.error('生成图片失败:', err);
+            saveNotice.textContent = '图片生成失败';
+            setTimeout(() => {
+                saveNotice.classList.remove('show');
+            }, 2000);
+            alert('图片生成失败，请尝试截屏保存');
+        });
+    }
+    
+    // 下载图片
+    function downloadImage(dataUrl) {
+        const link = document.createElement('a');
+        link.download = '致ZERO的信.png';
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        
+        // 隐藏提示
+        setTimeout(() => {
+            document.getElementById('saveNotice').classList.remove('show');
+        }, 1000);
+    }
+    </script>
+</body>
+</html>
